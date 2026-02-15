@@ -233,7 +233,8 @@ class OrchestrationService:
             
             local_paths = self._copy_to_local_output(job_id)
             
-            download_url = f"http://localhost:9000/api/download-result?job_id={job_id}"
+            api_port = settings.api_port
+            download_url = f"http://localhost:{api_port}/api/download-result?job_id={job_id}"
             
             return {
                 "job_id": job_id,

@@ -29,6 +29,8 @@ async def health_check():
     """Health check endpoint."""  
     return {"status": "healthy", "service": "integration-service"}  
   
-if __name__ == "__main__":  
-    import uvicorn  
-    uvicorn.run(app, host="0.0.0.0", port=9000)
+if __name__ == "__main__":
+    import uvicorn
+    import os
+    port = int(os.getenv("API_PORT", "9000"))
+    uvicorn.run(app, host="0.0.0.0", port=port)
