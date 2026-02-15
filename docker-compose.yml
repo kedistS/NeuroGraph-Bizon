@@ -147,9 +147,9 @@ services:
     image: kedist/annotation-tool:latest
     container_name: annotation-tool
     ports:
-      - "${ANNOTATION_TOOL_PORT:-3000}:${ANNOTATION_TOOL_PORT:-3000}"
+      - "${ANNOTATION_TOOL_PORT:-4000}:${ANNOTATION_TOOL_PORT:-4000}"
     environment:
-      - PORT=${ANNOTATION_TOOL_PORT:-3000}
+      - PORT=${ANNOTATION_TOOL_PORT:-4000}
       - LOADER_URL=http://127.0.0.1:${ATOMSPACE_API_PORT:-8001}
       - ANNOTATION_URL=http://127.0.0.1:${ANNOTATION_SERVICE_PORT:-5800}
       - INTEGRATION_URL=http://127.0.0.1:${INTEGRATION_API_PORT:-9000}
